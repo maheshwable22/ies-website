@@ -1,0 +1,7 @@
+# Design references and local-only files (not part of the live site)
+*.pdf
+/1.png
+/2.png
+/3.png
+*.zip
+/github-upload/
