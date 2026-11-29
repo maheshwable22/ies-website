@@ -9,13 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 </head>
 <body>
 
   <!-- Header -->
   <header class="site-header">
     <div class="container nav">
-      <a href="index.html" class="nav__logo"><img src="assets/images/logo.png" alt="Information Exchange Systems"></a>
+      <a href="index.html" class="nav__logo"><img src="assets/images/ies-logo.svg" alt="Information Exchange Systems" width="697" height="302"></a>
       <ul class="nav__menu">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="services.html">Services</a></li>
@@ -108,8 +111,12 @@
           <p>Through innovation, continuous improvement, and customer-focused technology, we help businesses grow and navigate digital transformation with confidence.</p>
           <a href="about.html" class="btn btn--primary">Learn More About Us</a>
         </div>
-        <div class="split__img reveal">
+        <div class="split__img who-img reveal">
           <img src="assets/images/building-glass.jpg" alt="IES office building" loading="lazy">
+          <div class="who-badge">
+            <strong>10+</strong>
+            <span>Years of<br>Experience</span>
+          </div>
         </div>
       </div>
     </section>
@@ -121,30 +128,40 @@
         <h2 class="section-title">Comprehensive Technology Solutions</h2>
         <p class="section-lead">Your end-to-end technology partner, from strategy and digital transformation to engineering, security, and talent.</p>
         <div class="services-row services-row--5">
-          <a href="services.html#ai-automation" class="service-tile reveal">
-            <span class="svc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="currentColor"/></svg></span>
+          <a href="services.html#ai-automation" class="svc-card reveal">
+            <span class="svc-card__num" aria-hidden="true">01</span>
+            <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="currentColor"/></svg></span>
             <h3>AI &amp; Intelligent Automation</h3>
             <p>Practical AI that cuts manual work.</p>
+            <span class="svc-card__more">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a href="services.html#cybersecurity" class="service-tile reveal">
-            <span class="svc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v5.7c0 4.7-3.2 8.9-7.5 10.3-4.3-1.4-7.5-5.6-7.5-10.3V5.5z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/></svg></span>
+          <a href="services.html#cybersecurity" class="svc-card reveal">
+            <span class="svc-card__num" aria-hidden="true">02</span>
+            <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v5.7c0 4.7-3.2 8.9-7.5 10.3-4.3-1.4-7.5-5.6-7.5-10.3V5.5z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.2 11V9.6a1.8 1.8 0 0 1 3.6 0V11"/></svg></span>
             <h3>Cybersecurity</h3>
             <p>Protect your systems and data.</p>
+            <span class="svc-card__more">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a href="services.html#app-modernization" class="service-tile reveal">
-            <span class="svc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span>
+          <a href="services.html#app-modernization" class="svc-card reveal">
+            <span class="svc-card__num" aria-hidden="true">03</span>
+            <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></svg></span>
             <h3>Application Modernization</h3>
             <p>Legacy to cloud-ready platforms.</p>
+            <span class="svc-card__more">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a href="services.html#staff-augmentation" class="service-tile reveal">
-            <span class="svc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg></span>
+          <a href="services.html#staff-augmentation" class="svc-card reveal">
+            <span class="svc-card__num" aria-hidden="true">04</span>
+            <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg></span>
             <h3>Staff Augmentation</h3>
             <p>Skilled talent, on demand.</p>
+            <span class="svc-card__more">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a href="services.html#fractional-cto" class="service-tile reveal">
-            <span class="svc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
+          <a href="services.html#fractional-cto" class="svc-card reveal">
+            <span class="svc-card__num" aria-hidden="true">05</span>
+            <span class="svc-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
             <h3>Fractional CTO Services</h3>
             <p>Executive tech leadership, flexibly.</p>
+            <span class="svc-card__more">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
       </div>
@@ -156,39 +173,42 @@
         <div class="text-center">
           <span class="eyebrow">Solutions</span>
           <h2 class="section-title">Industry Solutions</h2>
+          <p class="section-lead">Technology built around the regulations, workflows, and risks of the industries we serve.</p>
         </div>
         <div class="solutions-list">
           <a href="#" class="solution-card reveal">
-            <img src="assets/images/icon-healthcare.png" alt="">
-            <div>
-              <h3>Healthcare Solutions</h3>
-              <!-- TODO: replace placeholder copy -->
-              <p>Secure, compliant technology that helps healthcare organizations improve patient care and streamline operations.</p>
-              <span class="link-arrow">Explore Healthcare solutions</span>
-            </div>
-            <span class="solution-card__arrow" aria-hidden="true">&rarr;</span>
+            <span class="solution-card__icon"><img src="assets/images/icon-healthcare.png" alt=""></span>
+            <h3>Healthcare Solutions</h3>
+            <!-- TODO: replace placeholder copy -->
+            <p>Secure, compliant technology that helps healthcare organizations improve patient care and streamline operations.</p>
+            <span class="link-arrow">Explore Healthcare <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </a>
           <a href="#" class="solution-card reveal">
-            <img src="assets/images/icon-legal.png" alt="">
-            <div>
-              <h3>Legal Solutions</h3>
-              <!-- TODO: replace placeholder copy -->
-              <p>Reliable systems that help law firms manage cases, protect client data, and work more efficiently.</p>
-              <span class="link-arrow">Explore Legal solutions</span>
-            </div>
-            <span class="solution-card__arrow" aria-hidden="true">&rarr;</span>
+            <span class="solution-card__icon"><img src="assets/images/icon-legal.png" alt=""></span>
+            <h3>Legal Solutions</h3>
+            <!-- TODO: replace placeholder copy -->
+            <p>Reliable systems that help law firms manage cases, protect client data, and work more efficiently.</p>
+            <span class="link-arrow">Explore Legal <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </a>
           <a href="#" class="solution-card reveal">
-            <img src="assets/images/icon-security-solution.png" alt="">
-            <div>
-              <h3>Cybersecurity Solutions</h3>
-              <!-- TODO: replace placeholder copy -->
-              <p>Proactive protection for your systems, networks, and data against evolving digital threats.</p>
-              <span class="link-arrow">Explore Cybersecurity solutions</span>
-            </div>
-            <span class="solution-card__arrow" aria-hidden="true">&rarr;</span>
+            <span class="solution-card__icon"><img src="assets/images/icon-security-solution.png" alt=""></span>
+            <h3>Cybersecurity Solutions</h3>
+            <!-- TODO: replace placeholder copy -->
+            <p>Proactive protection for your systems, networks, and data against evolving digital threats.</p>
+            <span class="link-arrow">Explore Cybersecurity <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <div>
+          <h2>Not Sure Where to Start?</h2>
+          <p>Book a free consultation. We&rsquo;ll assess your needs and recommend the right mix of services for your business.</p>
+        </div>
+        <a href="about.html#contact" class="btn btn--white">Request a Consultation &rarr;</a>
       </div>
     </section>
   </main>
@@ -197,7 +217,7 @@
   <footer class="site-footer">
     <div class="container footer__grid">
       <div class="footer__about">
-        <a href="index.html" class="footer__logo"><img src="assets/images/logo-white.png" alt="Information Exchange Systems"></a>
+        <a href="index.html" class="footer__logo"><img src="assets/images/ies-logo.svg" alt="Information Exchange Systems" width="697" height="302"></a>
         <p>Delivering innovative technology solutions that empower businesses to grow, adapt, and succeed in a digital world.</p>
         <div class="socials">
           <a href="#" class="li" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.54h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
