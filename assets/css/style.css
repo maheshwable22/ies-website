@@ -527,7 +527,8 @@ p { margin: 0 0 1em; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .split { gap: 40px; }
 }
-@media (max-width: 900px) {
+/* Mobile / tablet menu: switch before the desktop nav runs out of room (it wraps below ~960px) */
+@media (max-width: 1000px) {
   .nav__toggle { display: flex; }
   .nav .btn--primary.nav__cta { display: none; }
   .nav__menu {
@@ -544,7 +545,8 @@ p { margin: 0 0 1em; }
   .nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav__toggle.open span:nth-child(2) { opacity: 0; }
   .nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
+}
+@media (max-width: 900px) {
   .split, .contact__grid, .mv-grid { grid-template-columns: 1fr; }
   .split--reverse > :first-child { order: 0; }
   .stats__grid { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
@@ -605,7 +607,38 @@ p { margin: 0 0 1em; }
   .hero__actions .btn { width: 100%; justify-content: center; }
 }
 
-/* Mobile menu: consultation button keeps its padding */
+/* Desktop nav: never let links or the CTA wrap onto two lines */
+.nav__menu a, .nav__cta { white-space: nowrap; }
+
+/* Tablet: centre the last row of 5-item grids (3 + 2) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .services-row--5, .lifecycle { grid-template-columns: repeat(6, 1fr); }
+  .services-row--5 > *, .lifecycle > * { grid-column: span 2; }
+  .services-row--5 > :nth-child(4), .lifecycle > :nth-child(4) { grid-column: 2 / span 2; }
+}
+
+/* Hero slider dots: shown on phones, where the arrows are hidden */
+.hero-slider__dots {
+  position: absolute; left: 0; right: 0; bottom: 26px; z-index: 3;
+  display: none; justify-content: center;
+}
+@media (max-width: 640px) {
+  .hero-slider__dots { display: flex; }
+  .hero-dot { padding: 12px 0; } /* larger tap target */
+}
+
+/* Services sub-nav: fade the right edge so it's clear the tabs scroll */
 @media (max-width: 900px) {
+  .svc-subnav {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    scrollbar-width: none;
+  }
+  .svc-subnav::-webkit-scrollbar { display: none; }
+  .svc-subnav__inner { padding-right: 56px; width: max-content; min-width: 100%; }
+}
+
+/* Mobile menu: consultation button keeps its padding */
+@media (max-width: 1000px) {
   .nav__menu li.nav__cta-mobile a.btn { display: flex; justify-content: center; padding: 14px 20px; border-bottom: 0; color: var(--white); }
 }

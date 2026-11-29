@@ -81,7 +81,13 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         subLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          // Keep the active tab visible when the sub-nav scrolls sideways (phones/tablets)
+          var bar = a.closest('.svc-subnav');
+          if (on && bar && bar.scrollWidth > bar.clientWidth) {
+            bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+          }
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
@@ -123,9 +129,15 @@
     slider.querySelectorAll('.hero-arrow').forEach(function (b) {
       b.addEventListener('click', function () { show(current + (+b.dataset.dir)); });
     });
-    slider.addEventListener('mouseenter', function () { pause(true); });
-    slider.addEventListener('mouseleave', function () { pause(false); });
-    slider.addEventListener('focusin', function () { pause(true); });
+    // Pause on real mouse hover only: touch taps fire a "mouseenter" with no matching
+    // "mouseleave", which would leave autoplay stuck paused on phones and tablets.
+    slider.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pause(true); });
+    slider.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pause(false); });
+    // Pause for keyboard focus only (a tapped dot keeps focus, which would also stick).
+    slider.addEventListener('focusin', function (e) {
+      var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (err) {}
+      if (kb) pause(true);
+    });
     slider.addEventListener('focusout', function () { pause(false); });
     slider.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') show(current - 1);
