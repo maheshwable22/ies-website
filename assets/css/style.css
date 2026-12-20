@@ -762,3 +762,21 @@ p { margin: 0 0 1em; }
   .svc-card:hover, .solution-card:hover { transform: none; }
 }
 .nowrap { white-space: nowrap; }
+
+/* Hero slider: fits short screens; smaller arrows nearer the edge */
+@media (min-width: 641px) {
+  .hero-slider { height: clamp(460px, min(82vh, calc(100vh - 79px)), 720px); }
+  .hero-slider__controls { padding-inline: 14px; }
+  .hero-arrow { width: 40px; height: 40px; background: rgba(4, 18, 45, .45); }
+}
+
+/* Contact form messages */
+.contact { scroll-margin-top: 60px; }
+.field-error { font-size: 13px; color: #c62828; }
+.field-error:empty, .form-status:empty { display: none; }
+.form-status { margin-top: 18px; padding: 14px 16px; border-radius: 8px; background: var(--blue-light); color: var(--navy); font-size: 14px; }
+
+/* Easier-to-tap footer links on phones and tablets */
+@media (max-width: 900px) {
+  .footer__links a, .footer__contact a { display: inline-block; padding-block: 4px; }
+}

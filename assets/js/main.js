@@ -51,27 +51,72 @@
     counters.forEach(function (el) { co.observe(el); });
   }
 
-  // Contact form: counter + validation
+  // Contact form: counter, validation, then hand over to the visitor's email app.
+  // TODO: replace the mailto step with HubSpot once the portal ID and form ID are known.
   var form = document.querySelector('#consultation-form');
   if (form) {
+    var CONTACT_EMAIL = 'info@iexchange.systems';
     var msg = form.querySelector('textarea');
     var counter = form.querySelector('.counter');
     if (msg && counter) {
       msg.addEventListener('input', function () { counter.textContent = msg.value.length + '/500'; });
     }
+    var required = form.querySelectorAll('[required]');
+    var errorText = function (f) {
+      if (!f.value.trim()) return 'This field is required.';
+      if (!f.checkValidity()) return 'Enter a valid email address, like you@company.com.';
+      return '';
+    };
+    var validate = function (f) {
+      var text = errorText(f);
+      f.closest('.form-field').classList.toggle('invalid', !!text);
+      f.setAttribute('aria-invalid', text ? 'true' : 'false');
+      document.getElementById(f.id + '-error').textContent = text;
+      return !text;
+    };
+    required.forEach(function (f) {
+      var err = document.createElement('span');
+      err.className = 'field-error'; err.id = f.id + '-error';
+      f.setAttribute('aria-describedby', err.id);
+      f.insertAdjacentElement('afterend', err);
+      f.addEventListener('input', function () { if (f.getAttribute('aria-invalid') === 'true') validate(f); });
+    });
+    var status = document.createElement('div');
+    status.className = 'form-status'; status.setAttribute('role', 'status');
+    form.appendChild(status);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var ok = true;
-      form.querySelectorAll('[required]').forEach(function (f) {
-        var field = f.closest('.form-field');
-        var valid = f.checkValidity();
-        field.classList.toggle('invalid', !valid);
-        if (!valid) ok = false;
-      });
-      if (!ok) return;
-      // TODO: connect to HubSpot form submission (portalId / formId).
-      form.innerHTML = '<div class="form-success">Thank you! Your request has been received. Our team will get back to you shortly.</div>';
+      status.textContent = '';
+      var firstBad = null;
+      required.forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
+      var v = function (name) { return form.elements[name].value.trim(); };
+      var body = [
+        'Name: ' + v('firstname') + ' ' + v('lastname'),
+        'Email: ' + v('email'),
+        'Company: ' + v('company'),
+        'Phone: ' + (v('phone') || '-'),
+        'Service: ' + (v('service') || '-'),
+        '',
+        v('message')
+      ].join('\r\n');
+      var link = document.createElement('a');
+      link.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Consultation request: ' + v('company')) + '&body=' + encodeURIComponent(body);
+      document.body.appendChild(link); link.click(); link.remove();
+      status.textContent = 'Almost done: press Send in the email that just opened. If no email opened, write to ' + CONTACT_EMAIL + ' or call +1 (845) 210-1091.';
     });
+  }
+
+  // About page: highlight "Contact Us" in the menu while the contact section is in view
+  var aboutLink = document.querySelector('.nav__menu a[href="about.html"].active');
+  var contactSection = document.getElementById('contact');
+  if (aboutLink && contactSection && 'IntersectionObserver' in window) {
+    var contactLink = document.querySelector('.nav__menu a[href="about.html#contact"]');
+    new IntersectionObserver(function (entries) {
+      var on = entries[entries.length - 1].isIntersecting;
+      contactLink.classList.toggle('active', on);
+      aboutLink.classList.toggle('active', !on);
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(contactSection);
   }
 
   // Services page: highlight sub-nav link for the section in view
@@ -79,7 +124,10 @@
   if (subLinks.length && 'IntersectionObserver' in window) {
     var so = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
+        if (!e.isIntersecting) {
+          subLinks.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.classList.remove("active"); });
+          return;
+        }
         subLinks.forEach(function (a) {
           var on = a.getAttribute('href') === '#' + e.target.id;
           a.classList.toggle('active', on);
