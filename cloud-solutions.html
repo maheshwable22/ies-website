@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/case-study.css">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
@@ -38,58 +39,106 @@
       <div class="container">
         <div class="page-hero__card">
           <div class="page-hero__content">
-            <span class="eyebrow">Modern. Secure. Scalable.</span>
-            <h1>Cloud Solutions</h1>
-            <p>Empowering your business with secure, scalable, and future-ready cloud infrastructure.</p>
+            <span class="eyebrow">Industry &amp; Cloud Solutions</span>
+            <h1>Solutions</h1>
+            <p>Technology tailored to healthcare and legal organizations, and secure, scalable, future-ready cloud for every business.</p>
             <a href="#contact" class="btn btn--primary">Talk to Our Experts</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Overview -->
-    <section class="section">
-      <div class="container split">
-        <div class="reveal">
-          <span class="eyebrow">Overview</span>
-          <h2>Accelerate Innovation with the Cloud</h2>
-          <p>We help organizations modernize their infrastructure, improve operational efficiency, and enable business growth through tailored cloud solutions. Whether you are starting your cloud journey or looking to optimize your existing environment, our experts are here to help you every step of the way.</p>
-          <a href="#process" class="link-arrow">Our Approach <span>&rarr;</span></a>
+    <!-- Industry solutions (moved here from the home page) -->
+    <section class="section section--tint" id="industries">
+      <div class="container">
+        <div class="text-center">
+          <span class="eyebrow">Industry Solutions</span>
+          <h2 class="section-title">Solutions Built for Your Industry</h2>
+          <p class="section-lead" style="margin-inline:auto">Technology built around the regulations, workflows, and risks of the industries we serve.</p>
         </div>
-        <div class="split__img reveal">
-          <img src="assets/images/cloud-overview.jpg" alt="Cloud technology on a laptop" loading="lazy">
+        <div class="solutions-list">
+          <a href="#healthcare" class="solution-card reveal">
+            <span class="solution-card__icon"><img src="assets/images/icon-healthcare.png" alt=""></span>
+            <h3>Healthcare</h3>
+            <p>Secure, compliant technology that helps healthcare organizations improve patient care and streamline operations.</p>
+            <span class="link-arrow">Explore Healthcare <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a href="#legal" class="solution-card reveal">
+            <span class="solution-card__icon"><img src="assets/images/icon-legal.png" alt=""></span>
+            <h3>Legal</h3>
+            <p>Reliable systems that help law firms manage cases, protect client data, and work more efficiently.</p>
+            <span class="link-arrow">Explore Legal <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
+          <a href="#cloud" class="solution-card reveal">
+            <span class="solution-card__icon solution-card__icon--svg"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="cloudGradCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#0b63e5"/></linearGradient></defs><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4.25 4.25 0 0 1-.5 8.5z" fill="url(#cloudGradCard)"/><path d="M12 16.5v-5M9.8 13.6L12 11.4l2.2 2.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Cloud</h3>
+            <p>Cloud strategy, migration, management, and data security, tailored to your business.</p>
+            <span class="link-arrow">Explore Cloud <span class="nowrap">solutions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- What we do -->
-    <section class="section section--soft text-center">
+    <!-- Industry solution details. TODO: review copy with the IES team -->
+    <section class="section industry-details">
       <div class="container">
-        <span class="eyebrow">What We Do</span>
-        <h2 class="section-title">End-to-End Cloud Services</h2>
-        <p class="section-lead">From cloud strategy to migration, management, and security, we provide solutions designed around your business needs.</p>
-        <div class="card-grid" style="text-align:left">
-          <div class="card reveal">
-            <div class="card__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"/></svg></div>
-            <h3>Cloud Strategy</h3>
-            <p>Assess, plan, and design a cloud roadmap aligned with your business goals.</p>
+        <article class="industry reveal" id="healthcare">
+          <div class="industry__visual"><img src="assets/images/icon-healthcare.png" alt=""></div>
+          <div class="industry__body">
+            <span class="eyebrow">Solution 01</span>
+            <h2>Healthcare</h2>
+            <p>Secure, compliant technology that helps healthcare organizations improve patient care and streamline operations.</p>
+            <ul class="check-list">
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Compliance-ready infrastructure</strong>Systems and data protection designed with HIPAA requirements in mind.</div></li>
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>EHR integration</strong>Connect clinical, billing, and scheduling systems so data flows where it is needed.</div></li>
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Workflow automation</strong>Reduce manual work in intake, claims, and administrative processes.</div></li>
+            </ul>
+            <a href="case-study-healthcare.html" class="cs-link"><span class="cs-link__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><span class="cs-link__text"><small>Case Study</small><strong>AI-Powered Patient Intake for a Healthcare Provider</strong></span><span class="cs-link__stat">&minus;70% manual entry</span></a>
           </div>
-          <div class="card reveal">
-            <div class="card__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></div>
-            <h3>Cloud Migration</h3>
-            <p>Seamlessly migrate applications, infrastructure, and data to modern cloud platforms with minimal disruption.</p>
+        </article>
+
+        <article class="industry industry--reverse reveal" id="legal">
+          <div class="industry__visual"><img src="assets/images/icon-legal.png" alt=""></div>
+          <div class="industry__body">
+            <span class="eyebrow">Solution 02</span>
+            <h2>Legal</h2>
+            <p>Reliable systems that help law firms manage cases, protect client data, and work more efficiently.</p>
+            <ul class="check-list">
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Secure document management</strong>Protect confidential client files with controlled access and reliable backups.</div></li>
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Case and matter management</strong>Integrate the tools your firm uses to track cases, time, and billing.</div></li>
+              <li><span class="check-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span><div><strong>Secure remote work</strong>Give attorneys and staff safe access to files and systems from anywhere.</div></li>
+            </ul>
+            <a href="case-study-legal.html" class="cs-link"><span class="cs-link__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><span class="cs-link__text"><small>Case Study</small><strong>Modernizing a Legacy Case Management System for a Law Firm</strong></span><span class="cs-link__stat">&minus;40% maintenance cost</span></a>
           </div>
-          <div class="card reveal">
-            <div class="card__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
-            <h3>Cloud Management</h3>
-            <p>Proactive monitoring, optimization, and ongoing support to keep your cloud environment performing efficiently.</p>
+        </article>
+
+        <article class="industry industry--cloud reveal" id="cloud">
+          <div class="industry__visual"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="cloudGradBig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa3ff"/><stop offset="1" stop-color="#0b63e5"/></linearGradient></defs><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4.25 4.25 0 0 1-.5 8.5z" fill="url(#cloudGradBig)"/><path d="M12 16.5v-5M9.8 13.6L12 11.4l2.2 2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="industry__body">
+            <span class="eyebrow">Solution 03</span>
+            <h2>Cloud</h2>
+            <p>We help organizations modernize their infrastructure, improve operational efficiency, and enable business growth through tailored cloud solutions, whether you are starting your cloud journey or optimizing an existing environment.</p>
+            <div class="cloud-services">
+              <div class="cloud-svc">
+                <span class="cloud-svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+                <div><h3>Cloud Strategy</h3><p>Assess, plan, and design a cloud roadmap aligned with your business goals.</p></div>
+              </div>
+              <div class="cloud-svc">
+                <span class="cloud-svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg></span>
+                <div><h3>Cloud Migration</h3><p>Move applications, infrastructure, and data to modern cloud platforms with minimal disruption.</p></div>
+              </div>
+              <div class="cloud-svc">
+                <span class="cloud-svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span>
+                <div><h3>Cloud Management</h3><p>Proactive monitoring, optimization, and ongoing support to keep your cloud running efficiently.</p></div>
+              </div>
+              <div class="cloud-svc">
+                <span class="cloud-svc__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+                <div><h3>Cloud &amp; Data Security</h3><p>Protect your data, applications, and infrastructure with security-focused cloud practices.</p></div>
+              </div>
+            </div>
+            <a href="case-study-legal.html" class="cs-link"><span class="cs-link__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><span class="cs-link__text"><small>Case Study &middot; Cloud Migration</small><strong>Law Firm Moves a 15-Year-Old System to a Secure Cloud Web App</strong></span><span class="cs-link__stat">100% remote-ready</span></a>
           </div>
-          <div class="card reveal">
-            <div class="card__icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-            <h3>Cloud Security</h3>
-            <p>Protect your data, applications, and infrastructure with security-focused cloud solutions and best practices.</p>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
@@ -108,20 +157,6 @@
         </div>
         <div class="split__img reveal">
           <img src="assets/images/cloud-why.jpg" alt="Consultant presenting a cloud strategy" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- Process -->
-    <section class="section section--soft text-center" id="process">
-      <div class="container">
-        <span class="eyebrow">Our Process</span>
-        <h2 class="section-title">A Simple, Proven Approach</h2>
-        <div class="steps">
-          <div class="step reveal"><div class="step__num">#1</div><h3>Assess</h3><p>Understand your business goals, current infrastructure, and cloud requirements.</p></div>
-          <div class="step reveal"><div class="step__num">#2</div><h3>Plan</h3><p>Design a tailored cloud strategy and roadmap.</p></div>
-          <div class="step reveal"><div class="step__num">#3</div><h3>Implement</h3><p>Execute with minimal disruption.</p></div>
-          <div class="step reveal"><div class="step__num">#4</div><h3>Optimize</h3><p>Continuously monitor and improve.</p></div>
         </div>
       </div>
     </section>
@@ -200,7 +235,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About us</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="cloud-solutions.html">Solutions</a></li>
           <li><a href="about.html#contact">Contact us</a></li>
         </ul>
       </div>

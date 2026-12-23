@@ -1,0 +1,100 @@
+/* Case study pages */
+.cs-hero {
+  background: radial-gradient(700px 300px at 85% 0%, rgba(47,134,255,.35), transparent 60%),
+              linear-gradient(120deg, #04122d 0%, #0a2a66 60%, #0b63e5 130%);
+  color: #fff; padding: 56px 0 60px;
+}
+.cs-back { display: flex; width: max-content; color: #a9c8ff; font-size: 14px; font-weight: 500; margin-bottom: 22px; }
+.cs-back:hover { color: #fff; }
+.cs-hero .eyebrow { color: #7fb4ff; }
+.cs-hero h1 { color: #fff; font-size: clamp(28px, 3.6vw, 44px); max-width: 860px; margin: 8px 0 28px; }
+.cs-meta { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 0; }
+.cs-meta dt { font-size: 13px; font-weight: 600; color: #fff; }
+.cs-meta dd { margin: 2px 0 0; font-size: 14px; color: #b9c8e2; }
+
+.cs-body .container { max-width: 1040px; }
+.cs-summary {
+  font-size: 18px; line-height: 1.7; color: var(--text);
+  border-left: 4px solid var(--blue); padding-left: 20px; margin: 0 0 36px;
+}
+.cs-h2 { font-size: 22px; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
+.cs-h2::before { content: ""; width: 24px; height: 3px; border-radius: 2px; background: var(--blue); }
+
+.cs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 52px; }
+.cs-stat { background: var(--blue-soft); border: 1px solid #dbe8fb; border-radius: 16px; padding: 24px 20px; text-align: center; }
+.cs-stat strong { display: block; font-size: clamp(24px, 2.6vw, 32px); color: var(--blue); line-height: 1.2; }
+.cs-stat span { font-size: 14px; color: var(--muted); }
+
+/* Charts: before = neutral grey, after = brand blue; values in text ink */
+.cs-charts { display: grid; grid-template-columns: 1.2fr 1.2fr .9fr; gap: 18px; margin-bottom: 52px; }
+.cs-chart {
+  margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+  display: flex; flex-direction: column; box-shadow: 0 16px 34px -28px rgba(10,40,90,.4);
+}
+.cs-chart figcaption { margin-bottom: 20px; }
+.cs-chart figcaption strong { display: block; color: var(--navy); font-size: 15.5px; }
+.cs-chart figcaption span { font-size: 12.5px; color: var(--muted); }
+.bars { display: grid; gap: 20px; margin-top: 8px; }
+.bar-row { display: grid; grid-template-columns: 52px 1fr 44px; align-items: center; gap: 10px; }
+.bar-label { font-size: 13px; color: var(--muted); }
+.bar-val { font-size: 13.5px; font-weight: 600; color: var(--navy); text-align: right; }
+.bar-track { height: 36px; border-radius: 4px; background: #f2f5fa; overflow: hidden; }
+.bar {
+  height: 100%; width: var(--v); border-radius: 0 4px 4px 0; cursor: default;
+  transition: width 1s cubic-bezier(.2,.8,.2,1), filter .2s;
+}
+.bar--before { background: #b8c2d3; }
+.bar--after { background: var(--blue); }
+.bar:hover { filter: brightness(1.12); }
+.reveal:not(.visible) .bar { width: 0; }
+.cs-chart__note { margin: auto 0 0; padding-top: 18px; font-size: 13.5px; color: var(--muted); }
+.cs-chart__note b { color: var(--navy); font-size: 16px; margin-right: 4px; }
+
+.cs-chart--ring { align-items: center; text-align: center; }
+.cs-chart--ring figcaption { align-self: stretch; text-align: left; }
+.ring {
+  --p: 0; width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--blue) calc(var(--p) * 1%), #e3eaf5 0);
+  position: relative;
+}
+.cs-chart--ring .ring::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #fff; }
+.ring span { position: relative; font-size: 26px; font-weight: 700; color: var(--navy); }
+
+.cs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+.cs-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.cs-list li { position: relative; padding-left: 26px; color: var(--muted); line-height: 1.6; }
+.cs-list li::before { content: ""; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: #b8c2d3; }
+.cs-list--check li::before {
+  left: 0; top: 4px; width: 18px; height: 18px; background: var(--blue-light) no-repeat center / 12px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b63e5' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+.cs-tech { background: var(--blue-soft); border: 1px solid #dbe8fb; border-radius: 16px; padding: 24px; margin-bottom: 36px; }
+.cs-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-chips span { background: var(--navy); color: #fff; font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 999px; }
+.cs-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+@media (max-width: 900px) {
+  .cs-charts { grid-template-columns: 1fr 1fr; }
+  .cs-chart--ring { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .cs-hero { padding: 40px 0 44px; }
+  .cs-stats, .cs-charts, .cs-cols { grid-template-columns: 1fr; }
+  .cs-stats { gap: 12px; margin-bottom: 40px; }
+  .cs-summary { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+
+/* Case study links on the Solutions page */
+.cs-link {
+  display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 14px 16px;
+  border: 1px solid #cfe0fa; border-radius: 14px; background: linear-gradient(90deg, #f1f7ff, #fff);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.cs-link:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 14px 28px -18px rgba(11,99,229,.5); }
+.cs-link__icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--blue); color: #fff; }
+.cs-link__text { flex: 1; min-width: 0; }
+.cs-link__text small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.cs-link__text strong { display: block; font-size: 14.5px; color: var(--navy); line-height: 1.35; }
+.cs-link__stat { flex: none; font-size: 13px; font-weight: 600; color: var(--navy); background: var(--blue-light); padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+@media (max-width: 560px) { .cs-link__stat { display: none; } }
