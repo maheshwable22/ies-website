@@ -981,3 +981,105 @@ p { margin: 0 0 1em; }
   .industry__visual svg { width: auto; height: 110px; }
 }
 @media (max-width: 560px) { .cloud-services { grid-template-columns: 1fr; } }
+
+/* ---------------- Home: flat (box-less) services & solutions; the box appears on hover ---------------- */
+/* Services (dark showcase) */
+.services-showcase .svc-card {
+  background: transparent; border-color: transparent; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.services-showcase .svc-card::before { transform: scaleX(0); opacity: 1; }
+.services-showcase .svc-card:hover::before, .services-showcase .svc-card:focus-visible::before { transform: scaleX(1); }
+.services-showcase .svc-card:hover, .services-showcase .svc-card:focus-visible {
+  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+
+/* Industry solutions */
+#solutions .solution-card {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+#solutions .solution-card:hover, #solutions .solution-card:focus-visible {
+  background: var(--white); border-color: #c3d7f5;
+}
+
+/* Thin divider lines between items on wide screens */
+@media (min-width: 1025px) {
+  .services-showcase .svc-card:not(:first-child),
+  #solutions .solution-card:not(:first-child) {
+    background-image: linear-gradient(var(--divider), var(--divider));
+    background-repeat: no-repeat; background-position: left center; background-size: 1px 72%;
+  }
+  .services-showcase .svc-card { --divider: rgba(255,255,255,.22); }
+  #solutions .solution-card { --divider: #c9d8ee; }
+  .services-showcase .svc-card:hover, .services-showcase .svc-card:focus-visible {
+    background-image: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03)); background-size: auto;
+  }
+  #solutions .solution-card:hover, #solutions .solution-card:focus-visible { background-image: none; }
+}
+/* Phones: thin lines between stacked items */
+@media (max-width: 640px) {
+  .services-showcase .svc-card:not(:last-child) { border-bottom-color: rgba(255,255,255,.12); border-radius: 0; }
+  #solutions .solution-card:not(:last-child) { border-bottom-color: #c9d8ee; border-radius: 0; }
+  .services-showcase .svc-card:hover, #solutions .solution-card:hover { border-radius: 16px; }
+}
+
+/* ---------------- Services & Solutions pages: same flat concept as the home page ---------------- */
+/* Services: lifecycle cards + engagement model cards */
+.page-services .lifecycle__card,
+.page-services .card-grid .card {
+  background: transparent; border-color: transparent; box-shadow: none;
+  transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+}
+.page-services .lifecycle__card:hover,
+.page-services .card-grid .card:hover {
+  background-color: var(--white); border-color: #c3d7f5;
+  box-shadow: 0 20px 40px -20px rgba(11,99,229,.35); transform: translateY(-6px);
+}
+.page-services .lifecycle__card:hover .svc-icon,
+.page-services .card-grid .card:hover .card__icon { background: var(--blue); color: var(--white); }
+.page-services .svc-icon, .page-services .card__icon { transition: background-color .35s ease, color .35s ease; }
+.page-services .card-grid .card:hover .card__icon img { filter: brightness(0) invert(1); }
+
+/* Services: case-study strips keep only the blue accent line as their highlight */
+.page-services .case-strip {
+  background: transparent; box-shadow: none; border-color: transparent; border-left-color: var(--blue);
+  border-radius: 0 12px 12px 0;
+  transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.page-services .case-strip:hover {
+  background: var(--white); border-color: #cfdcef; border-left-color: var(--blue);
+  box-shadow: 0 14px 30px -18px rgba(10,40,90,.35);
+}
+
+/* Solutions page: industry cards behave like the home page */
+#industries .solution-card { background: transparent; border-color: transparent; box-shadow: none; }
+#industries .solution-card:hover, #industries .solution-card:focus-visible { background: var(--white); border-color: #c3d7f5; }
+
+/* Solutions page: solution blocks are open rows separated by lines */
+.industry-details .container { gap: 0; }
+.industry {
+  background: transparent; border-color: transparent; box-shadow: none; border-radius: 22px;
+  transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.industry:not(:last-child) { position: relative; }
+.industry:not(:last-child)::after {
+  content: ""; position: absolute; left: 36px; right: 36px; bottom: 0; height: 1px; background: var(--border);
+}
+.industry:hover { background: var(--blue-soft); border-color: #dbe8fb; box-shadow: 0 18px 40px -30px rgba(10,40,90,.35); }
+.industry:hover::after { opacity: 0; }
+.cloud-svc { background: transparent; border-color: transparent; }
+.cloud-svc:hover { background: var(--white); border-color: #c3d7f5; }
+
+/* Thin divider lines between side-by-side items on wide screens */
+@media (min-width: 1025px) {
+  .page-services .lifecycle__step:not(:first-child) .lifecycle__card,
+  .page-services .card-grid .card:not(:first-child),
+  #industries .solution-card:not(:first-child) {
+    background-image: linear-gradient(#c9d8ee, #c9d8ee);
+    background-repeat: no-repeat; background-position: left center; background-size: 1px 72%;
+  }
+  .page-services .lifecycle__step:not(:first-child) .lifecycle__card:hover,
+  .page-services .card-grid .card:not(:first-child):hover,
+  #industries .solution-card:hover { background-image: none; }
+}
