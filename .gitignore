@@ -1,5 +1,7 @@
 # Design references and local-only files (not part of the live site)
 *.pdf
+# ...except the case studies, which the Services page links to
+!/assets/case-studies/*.pdf
 /1.png
 /2.png
 /3.png

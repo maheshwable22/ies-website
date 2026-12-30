@@ -714,7 +714,7 @@ p { margin: 0 0 1em; }
 .solution-card h3 { font-size: 21px; margin: 0 0 8px; }
 .solution-card p { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
 .solution-card .link-arrow { margin-top: auto; font-size: 15px; display: block; }
-.solution-card .link-arrow svg { display: inline-block; vertical-align: -3px; margin-left: 4px; transition: transform .3s ease; }
+.solution-card .link-arrow svg { display: inline-block; vertical-align: -3px; margin-left: 8px; transition: transform .3s ease; }
 .solution-card:hover, .solution-card:focus-visible {
   transform: translateY(-6px); border-color: #c3d7f5;
   box-shadow: 0 22px 44px -18px rgba(11, 99, 229, .35);
